@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+/* ============ BharatBakthi Devotional Theme ============ */
+:root {
+  --temple-maroon: 8 74% 23%;
+  --temple-maroon-dark: 6 78% 16%;
+  --saffron: 27 96% 54%;
+  --saffron-light: 33 100% 60%;
+  --gold: 43 74% 49%;
+  --gold-light: 46 85% 67%;
+  --cream: 44 100% 95%;
+  --sand: 40 60% 90%;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: hsl(44 60% 96%);
+}
+
+.font-divine { font-family: 'Cinzel', serif; }
+.font-body-serif { font-family: 'Lora', serif; }
+
+/* Decorative temple border (top of header / footer) */
+.temple-border {
+  height: 10px;
+  background-image:
+    repeating-linear-gradient(90deg,
+      hsl(var(--gold)) 0px, hsl(var(--gold)) 8px,
+      transparent 8px, transparent 12px),
+    linear-gradient(180deg, hsl(var(--temple-maroon)), hsl(var(--temple-maroon)));
+  background-size: 100% 4px, 100% 6px;
+  background-position: bottom, top;
+  background-repeat: repeat-x, no-repeat;
+}
+
+/* Gradient text */
+.text-divine-gradient {
+  background: linear-gradient(135deg, hsl(27 96% 45%), hsl(43 90% 42%), hsl(20 90% 40%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Maroon gradient surfaces */
+.bg-temple { background: linear-gradient(135deg, hsl(8 74% 20%), hsl(6 78% 14%) 60%, hsl(10 70% 18%)); }
+.bg-saffron-grad { background: linear-gradient(135deg, hsl(27 96% 54%), hsl(35 100% 50%)); }
+
+/* Mandala watermark */
+.mandala-bg {
+  background-image: radial-gradient(circle at 20% 30%, hsl(27 96% 54% / 0.05) 0 120px, transparent 121px),
+    radial-gradient(circle at 80% 70%, hsl(43 74% 49% / 0.06) 0 150px, transparent 151px),
+    radial-gradient(circle at 60% 20%, hsl(8 74% 23% / 0.04) 0 100px, transparent 101px);
+}
+
+/* Post card hover */
+.post-card { transition: transform .35s cubic-bezier(.22,.68,0,1.2), box-shadow .35s ease; }
+.post-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -18px hsl(8 74% 23% / .45); }
+.post-card:hover .card-thumb { transform: scale(1.07); }
+.card-thumb { transition: transform .6s cubic-bezier(.22,.68,0,1); }
+.post-card:hover .card-play { opacity: 1; transform: scale(1); }
+.card-play { opacity: .85; transition: all .3s ease; }
+
+/* Ornamental divider */
+.om-divider { display:flex; align-items:center; gap:14px; }
+.om-divider::before, .om-divider::after {
+  content:""; flex:1; height:1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--gold) / .7), transparent);
+}
+
+/* Section heading */
+.section-heading { position: relative; display:inline-block; }
+.section-heading::after {
+  content:""; position:absolute; left:0; right:30%; bottom:-8px; height:3px;
+  background: linear-gradient(90deg, hsl(var(--saffron)), hsl(var(--gold-light)), transparent);
+  border-radius: 2px;
+}
+
+/* Ticker animation */
+@keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker-track { animation: ticker-scroll 40s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+
+/* Prose content */
+.post-content { font-family:'Lora',serif; font-size:1.08rem; line-height:1.85; color:hsl(20 30% 20%); overflow-wrap: anywhere; }
+.post-content p { margin-bottom: 1.1em; }
+/* Keep legacy WordPress content inside the mobile viewport */
+.post-content img, .post-content video { max-width: 100%; height: auto; }
+.post-content iframe { max-width: 100%; }
+.post-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.post-content pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; }
+.post-content a { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .post-content { font-size: 1rem; line-height: 1.8; }
+}
+
+/* Gold frame for video */
+.gold-frame {
+  border: 3px solid hsl(var(--gold));
+  box-shadow: 0 0 0 1px hsl(43 74% 30%), 0 18px 45px -18px hsl(8 74% 23% / .55);
+}
+
+/* Ad placeholder shimmer */
+@keyframes ad-shimmer { 0%{background-position:-400px 0} 100%{background-position:400px 0} }
+.ad-loading {
+  background: linear-gradient(90deg, hsl(40 40% 90%) 25%, hsl(44 60% 95%) 50%, hsl(40 40% 90%) 75%);
+  background-size: 800px 100%;
+  animation: ad-shimmer 2.5s infinite linear;
+}
+
+/* Slim scrollbars for horizontal news strips */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: thin; scrollbar-color: hsl(8 60% 35% / .5) transparent; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: hsl(44 50% 92%); }
+::-webkit-scrollbar-thumb { background: hsl(8 60% 35%); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(8 74% 28%); }
+
+/* Diya flame flicker for logo area */
+@keyframes glow-pulse { 0%,100% { filter: drop-shadow(0 0 8px hsl(35 100% 55% / .8)); } 50% { filter: drop-shadow(0 0 18px hsl(35 100% 60% / 1)); } }
+.logo-glow { animation: glow-pulse 3.2s ease-in-out infinite; }
+
+/* Admin inputs */
+.input-admin {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid hsl(43 40% 78%);
+  background: hsl(44 70% 98%);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  color: hsl(8 40% 20%);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.input-admin:focus {
+  border-color: hsl(27 96% 54%);
+  box-shadow: 0 0 0 3px hsl(27 96% 54% / .15);
+}
